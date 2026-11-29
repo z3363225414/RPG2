@@ -5,14 +5,14 @@
 ## 代码从哪来
 
 - `tools/`、`ep09-rpgcraft/{index.html,vendor,assets/fonts,assets/voice,src/*.js,src/scenes/kit.js,src/levels/lib.js}` 复制自 EP08（`z3363225414/qczz1` 0febe13，含"整屏虚化只认 sc.screenBlur"的修复）。
-- EP07 的 RPG 场景 / 关卡代码放在 `.superpowers/ref-ep07/`（不进仓库，只作参考；没有就从 `z3363225414/rpgsc` 的 `ep07-rpgmaps/src/` 拿）。
+- EP07 的 RPG 场景 / 关卡代码放在 `.superpowers/ref-ep07/`和 `ref/ep07/`（进仓库，只作参考）。
 
 ## 进度
 
 - [x] 1. 仓库骨架（f898032）；网络放行 minecraft.wiki（查证用）
 - [x] 2. 设计（spec）
-- [ ] 3. 查证 → `facts.md`（Minecraft Wiki 原文 + 版本号；命令按 Java 26.3 写法，能用 misode/mcmeta 的 26.3 命令树校验的都校验）
-- [ ] 4. 旁白稿 `script.json`（lint 0 错）→ 临时时间轴
+- [x] 3. 查证 → `facts.md`（Minecraft Wiki 原文 + 版本号；命令按 Java 26.3 写法，能用 misode/mcmeta 的 26.3 命令树校验的都校验）
+- [x] 4. 旁白稿 `script.json`（lint 0 错）→ 临时时间轴
 - [ ] 5. 并发：会话 A 地图（`src/rpgmap.js`）、会话 B 图纸模式与 UI（`src/blueprint.js`、`src/scenes/craftkit.js`）
 - [ ] 6. 配音（4 个云端会话）→ 真时间轴 → 混音（音乐低 ≥ 18 dB）
 - [ ] 7. 关卡编排（`src/levels/*.js`）+ 场景（`src/scenes/rpg.js`）→ leveltest / smoothtest / 联系表
