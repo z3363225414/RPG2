@@ -1058,7 +1058,7 @@ def main():
         music *= 0.075 / (rms(music) + 1e-9)                    # 8-bit 方波比较刺，放轻一点
     else:
         cine = score(tl, cues, n)
-        music += cine * (0.085 / (rms(cine) + 1e-9))              # 电影配乐稍轻一些
+        music += cine * (0.085 * script.get('music_gain', 1.0) / (rms(cine) + 1e-9))   # 电影配乐；EP09：music_gain 也管这一路（EP08 只管了 cheer）
     gain = np.ones(n)
     ons = sorted(c['t'] for c in cues if c['sfx'] == 'music_on')
     for t0 in sorted(c['t'] for c in cues if c['sfx'] == 'music_off'):

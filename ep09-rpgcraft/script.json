@@ -1,6 +1,6 @@
 {
  "title": "我的世界小游戏起源 · EP09 拆开一张 RPG 地图",
- "music": "adventure",
+ "music": "cine",
  "music_calm": true,
  "music_gain": 0.3,
  "notes": "sub = 字幕原文，也是朗读文本（say_qwen 只换念法）。gap = 本句之后的停顿（秒）。facts = facts.md 编号；nofact = 过场 / 实况句。命令按 Java 26.3 写法（画面上的命令卡片），旁白不念长串英文。地图\"灰烬王冠\"原创，数值是我们设定的。结束语不问评论区、不说快去玩。配音前跑 tools/lintscript.py。",
