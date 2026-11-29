@@ -46,7 +46,7 @@ async function openPage(browser, port) {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('[page error]', e.message));
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.error('[console]', m.text()); });
-  await page.goto(`http://127.0.0.1:${port}/index.html?render`);
+  await page.goto(`http://127.0.0.1:${port}/index.html?render${process.env.DEV ? "&dev=" + process.env.DEV : ""}`);
   await page.evaluate(() => window.__ready);
   page.setDefaultTimeout(0);
   return page;
