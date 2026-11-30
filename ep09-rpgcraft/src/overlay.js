@@ -273,9 +273,9 @@ export function wrapSub(g, str, size = SUB.size, max = SUB.max) {
   }
   return [chars.slice(0, Math.ceil(mid)).join(''), chars.slice(Math.ceil(mid)).join('')];
 }
-// bar：下黑边高度。有黑边时字幕放进黑边里（干净、不挡画面）；没有时压在画面底部
+// bar：下黑边高度。S3 规矩：凡设了 lift > 0（含黑边场景的 subLift），一律画在黑边上方，防止手机端裁切字幕
 export function subtitle(g, str, alpha, lift = 0, bar = 0) {
-  if (bar >= 100) {
+  if (bar >= 100 && lift <= 0) {
     let size = 40, rows = wrapSub(g, str, size, 1720);
     if (rows.length > 1) { size = 34; rows = wrapSub(g, str, size, 1720); }
     const lh = size * 1.32, base = H - bar / 2 + size * 0.36 - (rows.length - 1) * lh / 2;
@@ -283,7 +283,7 @@ export function subtitle(g, str, alpha, lift = 0, bar = 0) {
     return;
   }
   const rows = wrapSub(g, str);
-  const lh = 64, base = H - 64 - lift - (rows.length - 1) * lh;
+  const lh = 64, safeLift = Math.max(lift, bar > 0 ? bar + 16 : 0), base = H - 64 - safeLift - (rows.length - 1) * lh;
   g.save();
   // 底部渐暗，保证任何画面上都读得清
   const gr = g.createLinearGradient(0, H - 260, 0, H);

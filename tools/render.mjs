@@ -17,7 +17,15 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 function loadPlaywright() {
-  try { return require('playwright'); } catch {}
+  for (const cand of [
+    process.env.PLAYWRIGHT_DIR && path.join(process.env.PLAYWRIGHT_DIR, 'playwright-core'),
+    process.env.PLAYWRIGHT_DIR && path.join(process.env.PLAYWRIGHT_DIR, 'playwright'),
+    'playwright',
+    'playwright-core',
+    'D:/RPG2_env/pw/node_modules/playwright-core',
+  ].filter(Boolean)) {
+    try { return require(cand); } catch {}
+  }
   const root = execSync('npm root -g').toString().trim();
   return require(path.join(root, 'playwright'));
 }
@@ -55,8 +63,12 @@ const grab = (page, t, type = 'image/png', q = 0.95) => page.evaluate(([t, type,
 
 const srv = await serve(epdir);
 const port = srv.address().port;
-// 无 GPU 环境下用 SwiftShader 软件渲染 WebGL
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist', '--force-color-profile=srgb'] });
+// 支持硬件 GPU WebGL（USE_GPU=1 + 本机 Chrome）；默认用 SwiftShader 软件渲染兼容无 GPU 环境
+const chromeExe = process.env.CHROME_EXE || (fs.existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe') ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined);
+const gpuArgs = process.env.USE_GPU === '1'
+  ? ['--use-gl=angle', '--use-angle=d3d11', '--enable-webgl', '--ignore-gpu-blocklist', '--force-color-profile=srgb']
+  : ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist', '--force-color-profile=srgb'];
+const browser = await chromium.launch({ ...(chromeExe ? { executablePath: chromeExe } : {}), args: gpuArgs });
 const tl = JSON.parse(fs.readFileSync(path.join(epdir, 'data', 'timeline.json'), 'utf8'));
 
 try {

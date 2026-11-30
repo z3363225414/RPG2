@@ -318,7 +318,8 @@ export function playFrame(S, G, t, o = {}) {
 export function hud(g, t, G, st, o = {}) {
   HUD.crosshair(g, 0.9);
   const held = heldAt(G.me, t).item;
-  HUD.hotbar(g, [held ? { icon: held.startsWith('sword') ? `sprite:sword:${held}` : `tile:${held}` } : null, ...(o.slots || [{ icon: 'sprite:apple:apple', n: 5 }])], 0, { hearts: G.hpAt('me', t) / 2, xp: clamp(o.xp ?? ((t / TL.duration) * 3.3) % 1), level: o.level ?? 1 });
+  const heldIcon = held ? (held.startsWith('sword') ? `sprite:sword:${held}` : held.startsWith('pickaxe') ? `sprite:pickaxe:${held}` : held.startsWith('key') ? `sprite:key:${held}` : `tile:${held}`) : null;
+  HUD.hotbar(g, [heldIcon ? { icon: heldIcon } : null, ...(o.slots || [{ icon: 'sprite:apple:apple', n: 5 }])], 0, { hearts: G.hpAt('me', t) / 2, xp: clamp(o.xp ?? ((t / TL.duration) * 3.3) % 1), level: o.level ?? 1 });
   for (const m of G.mobs) {
     if (m.boss) continue;
     const a = G[m.id]; if (t >= a.deadAt + 0.6 || (m.from !== undefined && t < m.from + 0.4)) continue;
@@ -338,7 +339,7 @@ export function hud(g, t, G, st, o = {}) {
     HUD.mcText(g, `-${dmg}`, p[0], p[1], { size: 40 - u * 8, color: dmg >= 15 ? '#ffaa00' : '#ffff55', align: 'center' });
     g.restore();
   }
-  for (const m of G.mobs) {
+  if (!o.noBossBar) for (const m of G.mobs) {
     if (!m.boss) continue;
     const a = env(t, m.barFrom ?? -1, G[m.id].deadAt + 1.2, 0.3, 0.4); if (a <= 0) continue;
     const hp = G.hpAt(m.id, t) / m.hp, w = 760, x = W / 2 - w / 2, y = 64;

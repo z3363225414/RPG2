@@ -192,6 +192,76 @@ Object.assign(TILE_DEFS, {
   wool_lime: () => wool('#86cc2a'), wool_light_blue: () => wool('#5fb0e8'), wool_magenta: () => wool('#c055c0'), wool_brown: () => wool('#7a5232'), wool_light_gray: () => wool('#a8a8ac'),
   glow_cyan: () => glow('#7fe8ff'), glow_purple: () => glow('#c080ff'), glow_red: () => glow('#ff5040'), glow_blue: () => glow('#8fb0ff'),
 });
+// ---- EP09 新方块：裂纹石砖、三色命令方块（原版脉冲橙/连锁绿/循环紫 + 蓝图发光态）、铁栏杆、屏障、灰烬/岩浆/深板岩
+function stoneBricks(seed, cracked = false) {
+  return paint(seed, (x, y, r) => {
+    const seam = y === 0 || y === 8 || (y < 8 ? x === 0 : x === 8);
+    if (seam) return mul(hex('#4e5056'), 0.92 + r() * 0.1);
+    if (cracked) {
+      const c1 = Math.abs(x - y) <= 0.6 && x >= 2 && x <= 13;
+      const c2 = Math.abs((x - 10) + (y - 3) * 0.7) <= 0.55 && y >= 2 && y <= 11;
+      const c3 = Math.abs((x - 4) - (y - 9) * 0.8) <= 0.5 && y >= 8 && y <= 14;
+      if (c1 || c2 || c3) return mul(hex('#26282e'), 0.85 + r() * 0.15);
+    }
+    const edge = y === 1 || y === 9 || (y < 8 ? x === 1 : x === 9);
+    return mul(pick(r, P(['#7c7e84', '#86888e', '#73757c'])), (edge ? 1.08 : 1.0) * (0.94 + r() * 0.1));
+  });
+}
+function cmdBlock(base, hi, lo, core, lit = false) {
+  return bevel(base, hi, lo, (x, y) => {
+    const rim = (x >= 3 && x <= 12 && (y === 3 || y === 12)) || (y >= 3 && y <= 12 && (x === 3 || x === 12));
+    if (rim) return hex(lit ? '#1c2430' : '#2c2420');
+    if (x >= 4 && x <= 11 && y >= 4 && y <= 11) {
+      // 中间面板：小箭头 + 四角螺丝 + 中心发光芯片
+      const corner = (x === 4 || x === 11) && (y === 4 || y === 11);
+      if (corner) return hex(hi);
+      const chip = x >= 6 && x <= 9 && y >= 6 && y <= 9;
+      if (chip) return hex(core);
+      return hex(lit ? lo : '#3c3430');
+    }
+    // 顶部和右侧小指示灯
+    if ((x === 7 || x === 8) && (y === 1 || y === 14)) return hex(core);
+    if ((y === 7 || y === 8) && (x === 1 || x === 14)) return hex(core);
+    return null;
+  });
+}
+Object.assign(TILE_DEFS, {
+  stone_bricks: () => stoneBricks(70, false),
+  cracked_stone_bricks: () => stoneBricks(71, true),
+  cmd_impulse: () => cmdBlock('#c67b45', '#eba972', '#7e4621', '#f6c88a', false),
+  cmd_chain: () => cmdBlock('#52a88c', '#8ce0c2', '#2c6854', '#a8ffe0', false),
+  cmd_repeat: () => cmdBlock('#7659ac', '#b092e8', '#442e70', '#d8bcff', false),
+  cmd_impulse_lit: () => cmdBlock('#e88f46', '#ffd296', '#9a4f1e', '#fff2c2', true),
+  cmd_chain_lit: () => cmdBlock('#3ed4a0', '#96ffe0', '#1d7a5b', '#d8fff4', true),
+  cmd_repeat_lit: () => cmdBlock('#9468f0', '#cfaeff', '#4f2c96', '#f2e0ff', true),
+  iron_bars: () => paint(72, (x, y, r) => {
+    const bar = x === 2 || x === 3 || x === 7 || x === 8 || x === 12 || x === 13 || y === 1 || y === 14;
+    if (!bar) return [0, 0, 0, 0];
+    const hi = x === 2 || x === 7 || x === 12 || y === 1;
+    return mul(hex(hi ? '#8c949e' : '#4a5058'), 0.92 + r() * 0.14);
+  }),
+  barrier_icon: () => paint(73, (x, y) => {
+    const d = Math.hypot(x - 7.5, y - 7.5);
+    const ring = d >= 4.7 && d <= 6.8;
+    const slash = d <= 6.2 && Math.abs((x - 7.5) - (y - 7.5)) <= 1.2;
+    const frame = x === 0 || x === 15 || y === 0 || y === 15;
+    if (ring || slash) return [255, 58, 58, 255];
+    if (frame) return [255, 90, 90, 210];
+    return [0, 0, 0, 0];
+  }),
+  ember_brick: () => paint(74, (x, y, r) => {
+    const seam = y === 0 || y === 8 || (y < 8 ? x === 0 : x === 8);
+    if (seam) return (x + y) % 5 === 0 ? hex('#d9581e') : hex('#1c1418');
+    return mul(pick(r, P(['#34262c', '#3c2b30', '#2b1f24'])), 0.92 + r() * 0.14);
+  }),
+  magma: () => paint(75, (x, y, r) => {
+    const v = Math.sin(x * 0.8 + y * 0.4) * Math.cos(y * 0.7 - x * 0.5);
+    if (v > 0.25) return mul(hex('#ffb836'), 0.95 + r() * 0.1);
+    if (v > -0.05) return mul(hex('#e8561a'), 0.92 + r() * 0.1);
+    return mul(hex('#3a1c18'), 0.9 + r() * 0.15);
+  }),
+  deepslate: () => paint(76, (x, y, r) => mul(pick(r, P(['#464850', '#50525c', '#3c3e46'])), (y % 4 === 0 ? 0.86 : 1) * (0.94 + r() * 0.1))),
+});
 
 
 // 方块类型 → 各面使用的贴图
@@ -203,8 +273,8 @@ const BLOCKS = {
   farmland: { top: 'farmland_top', side: 'dirt', bottom: 'dirt' },
 };
 export function blockFaces(type) { return BLOCKS[type] || { top: type, side: type, bottom: type }; }
-export const CUTOUT = new Set(['leaves', 'glass', 'wheat', 'cherry', 'wheat_block', 'spawner']);
-export const EMISSIVE = new Set(['lantern', 'glow_white', 'glow_gold', 'lava', 'glow_cyan', 'glow_purple', 'glow_red', 'glow_blue']);
+export const CUTOUT = new Set(['leaves', 'glass', 'wheat', 'cherry', 'wheat_block', 'spawner', 'iron_bars', 'barrier_icon']);
+export const EMISSIVE = new Set(['lantern', 'glow_white', 'glow_gold', 'lava', 'glow_cyan', 'glow_purple', 'glow_red', 'glow_blue', 'cmd_impulse_lit', 'cmd_chain_lit', 'cmd_repeat_lit', 'magma', 'barrier_icon']);
 
 // ---------------------------------------------------------------- 图集
 export const TILE_INDEX = {};
@@ -504,8 +574,19 @@ const SPR = {
     if (x - y >= -1 && x - y <= 1 && x >= 6 && x <= 12 && y >= 6 && y <= 12) return x - y === 1 ? 'a' : 'l';     // 另一片
     return null;
   });
+  // EP09：地牢钥匙
+  SPR.key = grid((x, y) => {
+    const d = Math.hypot(x - 10.5, y - 5.5);
+    if (d >= 1.6 && d <= 3.6) return d > 2.9 ? 'a' : (x < 10 && y < 6 ? 'w' : 'l');
+    if (x + y >= 14 && x + y <= 16 && x >= 2 && x <= 9 && y >= 7 && y <= 14) return x + y === 14 ? 'w' : (x + y === 16 ? 'a' : 'l');
+    if ((x === 4 && (y === 12 || y === 13)) || (x === 6 && (y === 10 || y === 11))) return 'd';
+    return null;
+  });
 })();
 export const SPRITE_PAL = {
+  key_gold: { a: '#6a4606', w: '#fff6b8', l: '#ffd648', d: '#c08814' },
+  sword_ember: { a: '#4a1208', w: '#fff2b0', l: '#ff7028', g: '#ffd34a', k: '#3a1a28' },
+  pickaxe_breaker: { a: '#263442', w: '#e6f6ff', l: '#90c8e8', k: '#7a5230' },
   ingot_iron: { a: '#4a4a4e', w: '#ffffff', l: '#d8d8dc', d: '#8a8a90' },
   ingot_gold: { a: '#6a4a06', w: '#fff6c0', l: '#ffd84a', d: '#b8860b' },
   ingot_bronze: { a: '#4a200c', w: '#f0b080', l: '#c8703a', d: '#8a4520' },

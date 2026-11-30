@@ -21,7 +21,7 @@ const GRADE = { grain: 0.035, vignette: 0.42 };
 // 彩度压回 [lo, hi]、亮部饱和度不超过 sMax，算出这一帧额外的 saturate() 倍数（限制在 kMin–kMax）。
 // 只看这一帧本身，所以 renderAt(t) 仍是纯函数；画面是慢慢变的，倍数也跟着慢慢变，不会跳。
 const SAT = { lo: 0.125, hi: 0.17, sMax: 0.56, kMin: 0.7, kMax: 1.45 };
-const NO_SUB = new Set(['T01']);
+const NO_SUB = new Set();
 
 const canvas2 = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 // 便宜的模糊：缩到 1/8 再放大
@@ -230,9 +230,9 @@ function collectCues() {
 
 async function init() {
   await Promise.all([
-    document.fonts.load('48px FP', '起床战争'),
-    document.fonts.load('500 48px NotoSC', '起床战争'), document.fonts.load('700 48px NotoSC', '起床战争'), document.fonts.load('900 48px NotoSC', '起床战争'),
-    document.fonts.load('600 48px NotoSerif', '起床战争'), document.fonts.load('900 48px NotoSerif', '起床战争'),
+    document.fonts.load('48px FP', '拆开一张RPG地图'),
+    document.fonts.load('500 48px NotoSC', '拆开一张RPG地图'), document.fonts.load('700 48px NotoSC', '拆开一张RPG地图'), document.fonts.load('900 48px NotoSC', '拆开一张RPG地图'),
+    document.fonts.load('600 48px NotoSerif', '拆开一张RPG地图'), document.fonts.load('900 48px NotoSerif', '拆开一张RPG地图'),
   ]);
   await document.fonts.ready;
   buildAtlas();
