@@ -337,7 +337,7 @@ const openScene = {
   },
   cues(s) {
     return [
-      { t: s.start + 0.2, sfx: 'score', name: 'soft' },
+      { t: s.start + 0.2, sfx: 'score', name: 'bloom' },
       { t: wordTime('O03', '地板') - 0.1, sfx: 'whoosh' },
     ];
   },
@@ -765,7 +765,7 @@ const trapScene = {
       { t: G.marks.bpTrap, sfx: 'whoosh' },
       { t: G.marks.guardIn, sfx: 'riser' },
       { t: G.marks.barrierShow, sfx: 'click' },
-      { t: s.start + 0.1, sfx: 'score', name: 'mid' },
+      { t: s.start + 0.1, sfx: 'score', name: 'germany2' },
     ];
     for (const [tt] of G.hits) out.push({ t: tt, sfx: 'hit' });
     out.push({ t: G.marks.guardDie + 0.7, sfx: 'pop' });
@@ -951,7 +951,7 @@ const loopScene = {
     return [
       { t: s.start + 0.2, sfx: 'whoosh' },
       { t: L('P04').start, sfx: 'click' },
-      { t: s.start + 0.1, sfx: 'score', name: 'soft' },
+      { t: s.start + 0.1, sfx: 'score', name: 'egg' },
     ];
   },
 };
@@ -1050,7 +1050,7 @@ const boss1Scene = {
   cues(s) {
     const G = levelSim(LV_BS1);
     const out = [
-      { t: s.start + 0.1, sfx: 'score', name: 'mid' },
+      { t: s.start + 0.1, sfx: 'score', name: 'peak' },
       { t: G.marks.bossIn - 0.35, sfx: 'riser' },
       { t: G.marks.bossIn, sfx: 'braam' },
       { t: G.marks.bpBoss1, sfx: 'whoosh' },
@@ -1237,7 +1237,7 @@ const endingScene = {
   cues(s) {
     const G = levelSim(LV_END);
     return [
-      { t: s.start + 0.1, sfx: 'score', name: 'light' },
+      { t: s.start + 0.1, sfx: 'score', name: 'outro' },
       { t: G.marks.questDone, sfx: 'ding' },
       { t: G.marks.bpOutro, sfx: 'whoosh' },
     ];

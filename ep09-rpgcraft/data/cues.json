@@ -1,0 +1,317 @@
+[
+ {
+  "t": 0.2,
+  "sfx": "score",
+  "name": "bloom",
+  "scene": "open"
+ },
+ {
+  "t": 18.667,
+  "sfx": "whoosh",
+  "scene": "open"
+ },
+ {
+  "t": 28.126,
+  "sfx": "hit",
+  "scene": "adventure"
+ },
+ {
+  "t": 31.692,
+  "sfx": "whoosh",
+  "scene": "adventure"
+ },
+ {
+  "t": 42.094,
+  "sfx": "equip",
+  "scene": "adventure"
+ },
+ {
+  "t": 49.73799999999999,
+  "sfx": "shatter",
+  "scene": "adventure"
+ },
+ {
+  "t": 50.587999999999994,
+  "sfx": "pop",
+  "scene": "adventure"
+ },
+ {
+  "t": 62.933,
+  "sfx": "whoosh",
+  "scene": "npc"
+ },
+ {
+  "t": 82.69000000000001,
+  "sfx": "click",
+  "scene": "npc"
+ },
+ {
+  "t": 89.006,
+  "sfx": "ding",
+  "scene": "npc"
+ },
+ {
+  "t": 107.635,
+  "sfx": "ding",
+  "scene": "quest"
+ },
+ {
+  "t": 110.986,
+  "sfx": "whoosh",
+  "scene": "quest"
+ },
+ {
+  "t": 124.325,
+  "sfx": "click",
+  "scene": "quest"
+ },
+ {
+  "t": 133.98800000000003,
+  "sfx": "equip",
+  "scene": "weapon"
+ },
+ {
+  "t": 142.149,
+  "sfx": "whoosh",
+  "scene": "weapon"
+ },
+ {
+  "t": 152.132,
+  "sfx": "hit",
+  "scene": "weapon"
+ },
+ {
+  "t": 160.15099999999998,
+  "sfx": "score",
+  "name": "germany2",
+  "scene": "trap"
+ },
+ {
+  "t": 164.251,
+  "sfx": "boom",
+  "scene": "trap"
+ },
+ {
+  "t": 165.741,
+  "sfx": "whoosh",
+  "scene": "trap"
+ },
+ {
+  "t": 174.707,
+  "sfx": "riser",
+  "scene": "trap"
+ },
+ {
+  "t": 177.746,
+  "sfx": "hit",
+  "scene": "trap"
+ },
+ {
+  "t": 178.096,
+  "sfx": "hit",
+  "scene": "trap"
+ },
+ {
+  "t": 178.29600000000002,
+  "sfx": "hit",
+  "scene": "trap"
+ },
+ {
+  "t": 178.846,
+  "sfx": "hit",
+  "scene": "trap"
+ },
+ {
+  "t": 179.39600000000002,
+  "sfx": "hit",
+  "scene": "trap"
+ },
+ {
+  "t": 180.096,
+  "sfx": "pop",
+  "scene": "trap"
+ },
+ {
+  "t": 185.477,
+  "sfx": "click",
+  "scene": "trap"
+ },
+ {
+  "t": 191.751,
+  "sfx": "chest",
+  "scene": "loot"
+ },
+ {
+  "t": 196.06300000000002,
+  "sfx": "whoosh",
+  "scene": "loot"
+ },
+ {
+  "t": 206.957,
+  "sfx": "equip",
+  "scene": "loot"
+ },
+ {
+  "t": 210.524,
+  "sfx": "whoosh",
+  "scene": "loot"
+ },
+ {
+  "t": 218.053,
+  "sfx": "ding",
+  "scene": "loot"
+ },
+ {
+  "t": 220.339,
+  "sfx": "score",
+  "name": "egg",
+  "scene": "loop"
+ },
+ {
+  "t": 220.439,
+  "sfx": "whoosh",
+  "scene": "loop"
+ },
+ {
+  "t": 232.91,
+  "sfx": "click",
+  "scene": "loop"
+ },
+ {
+  "t": 254.436,
+  "sfx": "score",
+  "name": "peak",
+  "scene": "boss1"
+ },
+ {
+  "t": 256.296,
+  "sfx": "riser",
+  "scene": "boss1"
+ },
+ {
+  "t": 256.646,
+  "sfx": "braam",
+  "scene": "boss1"
+ },
+ {
+  "t": 259.664,
+  "sfx": "whoosh",
+  "scene": "boss1"
+ },
+ {
+  "t": 275.753,
+  "sfx": "hit",
+  "scene": "boss1"
+ },
+ {
+  "t": 276.203,
+  "sfx": "hit",
+  "scene": "boss1"
+ },
+ {
+  "t": 276.303,
+  "sfx": "hit",
+  "scene": "boss1"
+ },
+ {
+  "t": 276.853,
+  "sfx": "hit",
+  "scene": "boss1"
+ },
+ {
+  "t": 277.15299999999996,
+  "sfx": "hit",
+  "scene": "boss1"
+ },
+ {
+  "t": 277.40299999999996,
+  "sfx": "hit",
+  "scene": "boss1"
+ },
+ {
+  "t": 278.003,
+  "sfx": "hit",
+  "scene": "boss1"
+ },
+ {
+  "t": 284.90200000000004,
+  "sfx": "boom",
+  "scene": "boss1"
+ },
+ {
+  "t": 289.775,
+  "sfx": "riser",
+  "scene": "boss2"
+ },
+ {
+  "t": 301.711,
+  "sfx": "boom",
+  "scene": "boss2"
+ },
+ {
+  "t": 301.711,
+  "sfx": "hit",
+  "scene": "boss2"
+ },
+ {
+  "t": 302.647,
+  "sfx": "whoosh",
+  "scene": "boss2"
+ },
+ {
+  "t": 311.855,
+  "sfx": "hit",
+  "scene": "boss2"
+ },
+ {
+  "t": 312.175,
+  "sfx": "hit",
+  "scene": "boss2"
+ },
+ {
+  "t": 312.375,
+  "sfx": "hit",
+  "scene": "boss2"
+ },
+ {
+  "t": 312.90500000000003,
+  "sfx": "hit",
+  "scene": "boss2"
+ },
+ {
+  "t": 313.435,
+  "sfx": "boom",
+  "scene": "boss2"
+ },
+ {
+  "t": 313.435,
+  "sfx": "hit",
+  "scene": "boss2"
+ },
+ {
+  "t": 313.885,
+  "sfx": "confetti",
+  "scene": "boss2"
+ },
+ {
+  "t": 316.847,
+  "sfx": "ding",
+  "scene": "boss2"
+ },
+ {
+  "t": 319.88800000000003,
+  "sfx": "score",
+  "name": "outro",
+  "scene": "ending"
+ },
+ {
+  "t": 323.96691304347826,
+  "sfx": "ding",
+  "scene": "ending"
+ },
+ {
+  "t": 330.857,
+  "sfx": "whoosh",
+  "scene": "ending"
+ }
+]
