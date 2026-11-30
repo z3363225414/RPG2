@@ -73,13 +73,13 @@ def main():
     for i in range(1, n_ch + 1):
         p = os.path.join(OUT, f"{NAME}-第{i}段.mp4")
         mb = os.path.getsize(p) / (1024 * 1024)
-        nf = int(subprocess.check_output([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", p]).decode().strip())
+        nf = int(subprocess.check_output([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", p]).decode().strip().rstrip(","))
         ch_frames += nf
         max_mb = max(max_mb, mb)
         print(f"  ch {i:2d}: {nf:5d} frames, {mb:5.2f} MiB {'OK' if mb <= 85 else 'FAIL'}")
         assert mb <= 85.0
-    m_frames = int(subprocess.check_output([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", merged]).decode().strip())
-    m_fps = subprocess.check_output([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", merged]).decode().strip()
+    m_frames = int(subprocess.check_output([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", merged]).decode().strip().rstrip(","))
+    m_fps = subprocess.check_output([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", merged]).decode().strip().rstrip(",")
     print(f"  Chapter sum={ch_frames}, Merged={m_frames}, Expected={expected_frames}, avg_fps={m_fps}")
     assert ch_frames == expected_frames and m_frames == expected_frames and m_fps == "120/1"
     subprocess.run([VPY, "tools/chapter_audio.py", EP, "--check"], cwd=ROOT, env=ENV, check=True)
@@ -120,8 +120,8 @@ def main():
 
     # ---- S12: 预览版 60fps & ~8 Mbps
     print("\n=== S12: PREVIEW 60FPS 8MBPS ===")
-    p_fps = subprocess.check_output([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", preview]).decode().strip()
-    p_br = int(subprocess.check_output([FFPROBE, "-v", "error", "-show_entries", "format=bit_rate", "-of", "csv=p=0", preview]).decode().strip()) // 1000
+    p_fps = subprocess.check_output([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", preview]).decode().strip().rstrip(",")
+    p_br = int(subprocess.check_output([FFPROBE, "-v", "error", "-show_entries", "format=bit_rate", "-of", "csv=p=0", preview]).decode().strip().rstrip(",")) // 1000
     print(f"  Preview: avg_fps={p_fps}, bitrate={p_br} kbps")
     assert p_fps == "60/1" and p_br >= 6500
 

@@ -40,7 +40,7 @@ def ffprobe_val(path, stream_sel, entry):
     out = subprocess.check_output([
         FFPROBE, "-v", "error", "-select_streams", stream_sel,
         "-show_entries", entry, "-of", "csv=p=0", path
-    ]).decode("utf-8").strip()
+    ]).decode("utf-8").strip().rstrip(",")
     return out
 
 
@@ -186,24 +186,27 @@ def split_and_package(full_v):
     # 生成 Windows .bat & Mac .command 双击合并助手
     write_join_helpers(len(chapters))
 
-    # 两步无损合并整条 1080p120 交付成片（保存到 D:\我的世界素材\rpg2）
+    # 两步无损合并整条 1080p120 交付成片（经 90kHz MPEG-TS 消除 MP4 1ms edit-list 截断，保持精确 120/1 CFR）
     dest_dir = r"D:\我的世界素材\rpg2"
     os.makedirs(dest_dir, exist_ok=True)
     tmp_j = tempfile.mkdtemp(prefix="ep09_join_")
     v_only_list = os.path.join(tmp_j, "vlist.txt")
     with open(v_only_list, "w", encoding="utf-8") as fh:
         for idx, ch in enumerate(chapters, 1):
-            vo = os.path.join(tmp_j, f"vo_{idx}.mp4")
-            run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-i", ch, "-map", "0:v", "-c:v", "copy", "-an", vo])
+            vo = os.path.join(tmp_j, f"vo_{idx}.ts")
+            run([
+                FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
+                "-i", ch, "-map", "0:v", "-c:v", "copy",
+                "-bsf:v", "h264_mp4toannexb", "-f", "mpegts", vo
+            ])
             fh.write("file '" + vo.replace("\\", "/") + "'\n")
-    joined_v = os.path.join(tmp_j, "joined_v.mp4")
-    run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", v_only_list, "-c:v", "copy", joined_v])
-    vd = ffprobe_val(joined_v, "v:0", "stream=duration")
     full_dest = os.path.join(dest_dir, f"{NAME}-完整.mp4")
     run([
         FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
-        "-i", joined_v, "-i", mix, "-map", "0:v", "-map", "1:a",
-        "-c", "copy", "-t", vd, "-movflags", "+faststart", full_dest
+        "-f", "concat", "-safe", "0", "-i", v_only_list, "-i", mix,
+        "-map", "0:v", "-map", "1:a", "-c", "copy",
+        "-video_track_timescale", "15360", "-shortest",
+        "-movflags", "+faststart", full_dest
     ])
     shutil.rmtree(tmp_j, ignore_errors=True)
     print(f"=== FULL LOSSLESS MERGED VIDEO -> {full_dest} ({os.path.getsize(full_dest)/(1024*1024):.1f} MiB) ===", flush=True)

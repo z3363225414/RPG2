@@ -17,6 +17,7 @@ EP07 拼到第 5 段时声音比画面晚了 0.16 秒，字幕（烧在画面里
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -75,7 +76,7 @@ def main():
             run('ffmpeg', '-v', 'error', '-y', '-i', mix, '-ss', f'{a:.6f}', *(['-to', f'{b:.6f}'] if i < len(chapters) - 1 else []), '-c:a', 'copy', aud)
             new = os.path.join(tmp, f'c{i}.mp4')
             run('ffmpeg', '-v', 'error', '-y', '-i', ch, '-i', aud, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', new)
-            os.replace(new, ch)
+            shutil.move(new, ch)
             # 这一段的字幕（时间从 0 秒算起）：和这一段有重叠的句子都放进来，越界的部分截掉
             cues = [(max(a, l['start']) - a, min(b, l['end']) - a, l['sub']) for l in t['lines'] if l['end'] > a and l['start'] < b]
             with open(ch[:-4] + '.srt', 'w', encoding='utf-8') as f:
@@ -88,8 +89,8 @@ def main():
             print(f'subtitles.srt → {name}-完整.srt（只配拼好的整条用）')
     # 检查：直接首尾拼接（最常见的拼法）以后每个接缝的偏移，和每段单独的偏移
     lst = os.path.join(tmp, 'list.txt')
-    with open(lst, 'w') as f:
-        f.writelines(f"file '{c}'\n" for c in chapters)
+    with open(lst, 'w', encoding='utf-8') as f:
+        f.writelines(f"file '{c.replace(chr(92), '/')}'\n" for c in chapters)
     joined = os.path.join(tmp, 'joined.mp4')
     run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', joined)
     ref, j = pcm(mix), pcm(joined)
